@@ -236,6 +236,7 @@ class DBHelper {
             name: row['name'] as String,
             type: row['type'] as String,
             data: row['data'] as Map<String, dynamic>?,
+            includeBodyweight: row['include_bodyweight'] == true,
             pending: false,
           );
         }
@@ -270,6 +271,7 @@ class DBHelper {
             name: row['name'] as String,
             type: row['type'] as String,
             data: row['data'] as Map<String, dynamic>?,
+            includeBodyweight: row['include_bodyweight'] == true,
             pending: false,
           );
         }
@@ -351,6 +353,7 @@ class DBHelper {
     }
     final name = cached['name'] as String;
     final type = cached['type'] as String;
+    final includeBodyweight = (cached['include_bodyweight'] as int? ?? 0) == 1;
 
     if (_isTemp(exerciseId)) {
       // Not synced yet - the queued 'insert_exercise' operation reads the
@@ -361,6 +364,7 @@ class DBHelper {
         name: name,
         type: type,
         data: data,
+        includeBodyweight: includeBodyweight,
         pending: true,
       );
       return;
@@ -380,6 +384,7 @@ class DBHelper {
           name: name,
           type: type,
           data: data,
+          includeBodyweight: includeBodyweight,
           pending: false,
         );
         return;
@@ -394,6 +399,7 @@ class DBHelper {
       name: name,
       type: type,
       data: data,
+      includeBodyweight: includeBodyweight,
       pending: true,
     );
     final alreadyQueued = await _cache.hasPendingOperation(

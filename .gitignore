@@ -51,4 +51,5 @@ app.*.map.json
 *.keystore
 
 # Android signing properties
-android/key.propertiesandroid/build/
+android/key.properties
+android/build/
