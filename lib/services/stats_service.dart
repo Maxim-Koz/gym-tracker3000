@@ -1,11 +1,13 @@
 class WorkoutStats {
   const WorkoutStats({
     required this.loggedDays,
+    required this.loggedDaysThisYear,
     required this.yearPercentage,
     required this.logEntries,
   });
 
   final int loggedDays;
+  final int loggedDaysThisYear;
   final double yearPercentage;
   final List<WorkoutLogEntry> logEntries;
 }
@@ -37,14 +39,18 @@ WorkoutStats calculateWorkoutStats({
       .map(
         (timestamp) => DateTime(timestamp.year, timestamp.month, timestamp.day),
       )
-      .toSet()
+      .toSet();
+
+  // Yearly stats only count the current year, so they restart every January 1st.
+  final loggedDaysThisYear = uniqueLoggedDays
+      .where((day) => day.year == now.year)
       .length;
 
   final totalDaysInYear = _daysInYear(now.year);
 
   final percentage = totalDaysInYear == 0
       ? 0.0
-      : (uniqueLoggedDays / totalDaysInYear) * 100;
+      : (loggedDaysThisYear / totalDaysInYear) * 100;
 
   final exerciseById = {
     for (final exercise in exercises)
@@ -84,7 +90,8 @@ WorkoutStats calculateWorkoutStats({
   logEntries.sort((a, b) => b.date.compareTo(a.date));
 
   return WorkoutStats(
-    loggedDays: uniqueLoggedDays,
+    loggedDays: uniqueLoggedDays.length,
+    loggedDaysThisYear: loggedDaysThisYear,
     yearPercentage: percentage,
     logEntries: logEntries,
   );

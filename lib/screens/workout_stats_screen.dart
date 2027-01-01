@@ -34,6 +34,7 @@ class WorkoutStatsScreen extends StatefulWidget {
 class _WorkoutStatsScreenState extends State<WorkoutStatsScreen> {
   bool _isLoading = true;
   int _loggedDays = 0;
+  int _loggedDaysThisYear = 0;
   double _yearPercentage = 0.0;
   List<MaxWeightEntry> _maxWeights = const <MaxWeightEntry>[];
   DateTime? _memberSince;
@@ -69,6 +70,7 @@ class _WorkoutStatsScreenState extends State<WorkoutStatsScreen> {
 
     setState(() {
       _loggedDays = stats.loggedDays;
+      _loggedDaysThisYear = stats.loggedDaysThisYear;
       _yearPercentage = stats.yearPercentage;
       _maxWeights = maxWeights;
       _memberSince = memberSince;
@@ -187,8 +189,13 @@ class _WorkoutStatsScreenState extends State<WorkoutStatsScreen> {
                           ),
                           const SizedBox(height: 12),
                           _buildStatRow(
-                            label: 'Days logged',
+                            label: 'Total days logged',
                             value: '$_loggedDays',
+                          ),
+                          const SizedBox(height: 8),
+                          _buildStatRow(
+                            label: 'Days logged this year',
+                            value: '$_loggedDaysThisYear',
                           ),
                           const SizedBox(height: 8),
                           _buildStatRow(

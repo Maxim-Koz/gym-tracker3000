@@ -69,6 +69,10 @@ class _YearHistoryScreenState extends State<YearHistoryScreen> {
         ? firstHalfWeeks
         : secondHalfWeeks;
 
+    final loggedDaysInYear = _loggedDates
+        .where((date) => date.year == _selectedYear)
+        .length;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Workout History')),
       body: _isLoading
@@ -94,7 +98,15 @@ class _YearHistoryScreenState extends State<YearHistoryScreen> {
                       setState(() => _selectedYear = value);
                     },
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
+                  Text(
+                    '$loggedDaysInYear ${loggedDaysInYear == 1 ? 'day' : 'days'} logged',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   const Text(
                     'Each block represents a logged day.',
                     style: TextStyle(fontSize: 12, color: Colors.grey),

@@ -28,6 +28,7 @@ void main() {
     );
 
     expect(stats.loggedDays, 2);
+    expect(stats.loggedDaysThisYear, 2);
     expect(stats.yearPercentage, closeTo((2 / 366) * 100, 0.001));
     expect(stats.logEntries, hasLength(4));
     expect(stats.logEntries.first.exerciseName, 'Bench Press');
@@ -35,5 +36,29 @@ void main() {
     expect(stats.logEntries.first.unit, 'kg');
     expect(stats.logEntries.first.reps, 6);
     expect(stats.logEntries.last.exerciseName, 'Bench Press');
+  });
+
+  test('year coverage resets on new year while days logged does not', () {
+    WorkoutStats statsFor(List<DateTime> days) => calculateWorkoutStats(
+      exercises: const [],
+      sessions: [
+        for (final (index, day) in days.indexed)
+          {'id': index, 'exercise_id': 1, 'timestamp': day},
+      ],
+      sets: const [],
+      now: DateTime(2027, 1, 1, 12),
+    );
+
+    final lastYear = [DateTime(2026, 6, 15), DateTime(2026, 12, 31, 23, 59)];
+
+    final beforeFirstLog = statsFor(lastYear);
+    expect(beforeFirstLog.loggedDays, 2);
+    expect(beforeFirstLog.loggedDaysThisYear, 0);
+    expect(beforeFirstLog.yearPercentage, 0);
+
+    final afterFirstLog = statsFor([...lastYear, DateTime(2027, 1, 1)]);
+    expect(afterFirstLog.loggedDays, 3);
+    expect(afterFirstLog.loggedDaysThisYear, 1);
+    expect(afterFirstLog.yearPercentage, closeTo((1 / 365) * 100, 0.001));
   });
 }
